@@ -1,0 +1,337 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#260810">
+    <title>VintIQ | Prediction Result</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #260810;
+            --panel: #3A0D1B;
+            --panel-light: #4A1024;
+            --red: #721B35;
+            --red-light: #C66A7D;
+            --text: #FFF0F1;
+            --muted: #D0AAB3;
+            --border: rgba(255, 220, 230, 0.12);
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            top: -180px;
+            right: -150px;
+            background: rgba(158, 48, 77, 0.18);
+            filter: blur(130px);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            bottom: -180px;
+            left: -150px;
+            background: rgba(114, 27, 53, 0.2);
+            filter: blur(120px);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Navigation */
+
+        nav {
+            height: 78px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            background: rgba(38, 8, 16, 0.92);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--red-light);
+        }
+
+        .nav-right {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        /* Main result area */
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 65px 20px;
+        }
+
+        .result-container {
+            width: 100%;
+            max-width: 750px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: var(--red-light);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 55px);
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        h1 span {
+            color: var(--red-light);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        /* Result card */
+
+        .result-card {
+            margin-top: 45px;
+            padding: 55px 35px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #4A1024, #310A18);
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: rgba(198, 106, 125, 0.1);
+            filter: blur(80px);
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .result-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(198, 106, 125, 0.13);
+            border: 1px solid rgba(198, 106, 125, 0.3);
+            color: var(--red-light);
+            font-size: 38px;
+            position: relative;
+        }
+
+        .result-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 17px;
+            position: relative;
+        }
+
+        .prediction {
+            color: #F4B1BF;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 5vw, 43px);
+            font-weight: 700;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+            position: relative;
+        }
+
+        .result-description {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 18px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        /* Button */
+
+        .button-group {
+            margin-top: 32px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            padding: 16px 35px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(100deg, #721B35, #A83250);
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(100deg, #8B2643, #C34B65);
+            box-shadow: 0 12px 30px rgba(168, 50, 80, 0.3);
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 27px 15px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        footer span {
+            color: var(--red-light);
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 0 6%;
+                height: 68px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .nav-right {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            main {
+                padding: 50px 18px;
+            }
+
+            .result-card {
+                padding: 40px 20px;
+                margin-top: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Vint<span>IQ.</span></div>
+        <div class="nav-right">WINE QUALITY INTELLIGENCE</div>
+    </nav>
+
+    <!-- Prediction result -->
+    <main>
+        <div class="result-container">
+
+            <div class="eyebrow">YOUR WINE ANALYSIS IS COMPLETE</div>
+
+            <h1>
+                The Quality Behind<br>
+                Every <span>Drop.</span>
+            </h1>
+
+            <p class="subtitle">
+                Your wine sample has been analysed using our
+                machine learning prediction model.
+            </p>
+
+            <div class="result-card">
+
+                <div class="result-icon">✦</div>
+
+                <div class="result-label">
+                    PREDICTED WINE QUALITY
+                </div>
+
+                <div class="prediction">
+                    {{ prediction }}
+                </div>
+
+                <p class="result-description">
+                    This result is generated from the chemical
+                    characteristics provided in your wine sample.
+                </p>
+
+            </div>
+
+            <div class="button-group">
+                <a href="/" class="home-btn">
+                    ← &nbsp; ANALYSE ANOTHER SAMPLE
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        VintIQ — Wine Quality Prediction
+        <br><br>
+        <span>Powered by Machine Learning</span>
+    </footer>
+
+</body>
+</html>
+```

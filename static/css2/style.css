@@ -1,0 +1,217 @@
+css
+/* =====================================
+   VintIQ - Wine Quality Prediction
+   Wine Red / Burgundy Theme
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #260810;
+    font-family: 'Nunito', sans-serif;
+    color: #FFF0F1;
+}
+
+/* Main page */
+
+.page-content {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 50px 20px;
+    background: #260810;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Form container */
+
+.form-v9-content {
+    width: 975px;
+    max-width: 100%;
+    border-radius: 20px;
+    margin: 40px auto;
+    font-family: 'Nunito', sans-serif;
+    color: #FFF0F1;
+    font-weight: 700;
+    font-size: 16px;
+    position: relative;
+    background: linear-gradient(145deg, #4A1024, #310A18);
+    border: 1px solid rgba(255, 220, 230, 0.12);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* Form */
+
+.form-v9-content .form-detail {
+    padding: 45px 90px;
+    position: relative;
+}
+
+/* Form heading */
+
+.form-v9-content .form-detail h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    text-align: center;
+    position: relative;
+    padding: 16px 0 13px;
+    margin-bottom: 55px;
+    color: #FFF0F1;
+}
+
+.form-v9-content .form-detail h2::after {
+    background: #C66A7D;
+    width: 73px;
+    height: 3px;
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Input rows */
+
+.form-v9-content .form-row-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.form-v9-content .form-row {
+    width: 45%;
+}
+
+/* Labels */
+
+.form-v9-content .form-detail label {
+    display: block;
+    color: #F1D9DF;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Input fields */
+
+.form-v9-content .form-detail .input-text {
+    margin-bottom: 35px;
+}
+
+.form-v9-content .form-detail input {
+    width: 100%;
+    padding: 15px 22px;
+    border: 1px solid rgba(255, 220, 230, 0.15);
+    outline: none;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    background: #2D0915;
+    color: #FFF0F1;
+    transition: all 0.3s ease;
+}
+
+/* Input focus */
+
+.form-v9-content .form-detail input:focus {
+    border: 1px solid #C66A7D;
+    background: #350B1B;
+    box-shadow: 0 0 0 3px rgba(198, 106, 125, 0.13);
+}
+
+/* Placeholder */
+
+.form-v9-content .form-detail input::placeholder {
+    color: #B28A96;
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+/* Predict button */
+
+.form-v9-content .form-detail .register {
+    background: linear-gradient(100deg, #721B35, #A83250);
+    border-radius: 10px;
+    width: 220px;
+    padding: 16px;
+    border: none;
+    margin: 25px auto 35px;
+    display: block;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+/* Button hover */
+
+.form-v9-content .form-detail .register:hover {
+    background: linear-gradient(100deg, #8B2643, #C34B65);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(168, 50, 80, 0.3);
+}
+
+/* Last form row */
+
+.form-v9-content .form-detail .form-row-last {
+    text-align: center;
+}
+
+.form-v9-content .form-detail .form-row-last input {
+    padding: 16px;
+}
+
+/* Responsive design */
+
+@media screen and (max-width: 1199px) {
+    .form-v9-content {
+        margin: 40px 20px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .form-v9-content .form-detail {
+        padding: 35px 30px;
+    }
+
+    .form-v9-content .form-row-total {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .form-v9-content .form-row {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .page-content {
+        padding: 20px 12px;
+    }
+
+    .form-v9-content {
+        margin: 20px 0;
+    }
+
+    .form-v9-content .form-detail {
+        padding: 25px 20px;
+    }
+
+    .form-v9-content .form-detail h2 {
+        font-size: 25px;
+    }
+
+    .form-v9-content .form-detail .register {
+        width: 100%;
+    }
+}
