@@ -2,6 +2,7 @@ from WineQualityPrediction import logger
 from WineQualityPrediction.config.configuration import ConfigurationManager
 from WineQualityPrediction.pipeline.stage_01 import DataIngestionTrainingPipeline
 from WineQualityPrediction.pipeline.stage_02 import DataValidationTrainingPipeline
+from WineQualityPrediction.pipeline.stage_03 import DataTransformationTrainingPipeline
 from WineQualityPrediction.components.data_validation import DataValiadtion
 
 
@@ -31,3 +32,14 @@ try:
     data_validation.validate_all_columns()
 except Exception as e:
     raise e
+
+
+STAGE_NAME = "Data Transformation stage"
+try:
+   logger.info(f">>>>>> stage {STAGE_NAME} started <<<<<<") 
+   data_ingestion = DataTransformationTrainingPipeline()
+   data_ingestion.main()
+   logger.info(f">>>>>> stage {STAGE_NAME} completed <<<<<<\n\nx==========x")
+except Exception as e:
+        logger.exception(e)
+        raise e
